@@ -2,13 +2,13 @@
 
 we have $m$ identical machines
 
-we want to compile a program, consisting of $n$ tasks, $t_1, \dots,\underbrace{t_i}_{\text{time to complete task #i}},\dots, t_n$
+we want to compile a program, consisting of $n$ tasks, $t_1, \dots,\underbrace{t_i}_{\text{time to complete task \#i}},\dots, t_n$
 
 we want to distribute the load between the machines to minimize the compilation time
 
 ## 1. Solutions
 
-$$S=\langle S_1,\dots,\underset{\text{machine to which task #i} }{S_i},\dots, S_n\rangle$$
+$$S=\langle S_1,\dots,\underset{\text{machine to which task \#i} }{S_i},\dots, S_n\rangle$$
 
 $\forall i \in \{1\dots n\}\colon 1 \le S_i \le m$
 
@@ -29,7 +29,7 @@ $$
 
 $\forall i \in \{1 \dots n\}\colon 1 \le s_i \le \underset{1 \le j \le i}{\max} s_j + 1$
 
-$\forall i \in \{1 \dots n \}\colon 1 \le s_i \le \underset{1\le j\le i}{\min(m, \max s_j + 1)}
+$\forall i \in \{1 \dots n \}\colon 1 \le s_i \le \underset{1\le j\le i}{\min(m, \max s_j + 1)}$
 
 ## 3. Decisions
 
@@ -54,15 +54,13 @@ $\forall i \in \{1 \dots n \}\colon 1 \le s_i \le \underset{1\le j\le i}{\min(m,
 
 ### Branching
 $$\langle S_1, \dots, S_k\rangle \begin{cases}
-\overbrace{\langle L_1'}^
-{
-\begin{align}
-\forall j \in \{i\dots m\}: & (j\ne S_{KH})\Rightarrow L_j' = L_j \\
-& (j=S_{KH}) \Rightarrow L_j' = L_j + t_{k+1}
-\end{align}
-}
-, \dots, L_m' \\
-\langle S_1, \dots, S_n, \underset{1 \le S_{k+1} \le \min(m, \underset{1\le j\le k}{\max S_k+1})}{S_{k-1}}\rangle \\
+\overbrace{\langle L_1', \dots, L_m' \rangle}^{
+\begin{aligned}
+\forall j \in \{1\dots m\}: & (j\ne S_{k+1})\Rightarrow L_j' = L_j \\
+& (j=S_{k+1}) \Rightarrow L_j' = L_j + t_{k+1}
+\end{aligned}
+} \\
+\langle S_1, \dots, S_k, \underset{1 \le S_{k+1} \le \min(m, \underset{1\le j\le k}{\max} S_j+1)}{S_{k+1}}\rangle \\
 \text{number of children :child:}
 \end{cases}$$
 
@@ -95,6 +93,8 @@ end
 $\underset{S_1, \dots, S_k}{f(S)} = \max(\underbrace{g(S)}_{\underset{i \le j \le m}{\max L_j}}, h(S))$
 
 $\underset{1 \le j \le m}{\min L_j(S)} + \underset{K < i \le n}{\max t_i}$
+
+L <- <3, 3, 2, 2>
 
 ```mermaid  
 flowchart TD
